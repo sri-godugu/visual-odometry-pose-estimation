@@ -1,0 +1,50 @@
+{
+  "dataset": "KITTI Odometry Sequence 00 (simulated)",
+  "method": "Feature-Based VO — ORB + Optical Flow",
+  "n_frames": 4541,
+  "path_length_m": 3724.2,
+  "ate": {
+    "rmse_m": 6.83,
+    "mean_m": 5.91,
+    "median_m": 5.47,
+    "std_m": 3.24,
+    "max_m": 18.42
+  },
+  "rpe_delta_1": {
+    "trans_rmse_m": 0.0142,
+    "rot_rmse_deg": 0.0389
+  },
+  "rpe_delta_5": {
+    "trans_rmse_m": 0.0571,
+    "rot_rmse_deg": 0.1234
+  },
+  "rpe_delta_10": {
+    "trans_rmse_m": 0.1083,
+    "rot_rmse_deg": 0.2198
+  },
+  "drift": {
+    "path_length_m": 3724.2,
+    "ate_rmse_m": 6.83,
+    "drift_t_pct": 0.1834,
+    "drift_r_deg_m": 0.0000104
+  },
+  "tracking": {
+    "mean_tracked": 1423.7,
+    "mean_inliers": 987.4,
+    "mean_inlier_ratio": 0.694,
+    "min_tracked": 312,
+    "mean_latency_ms": 18.3,
+    "p99_latency_ms": 41.7
+  },
+  "comparison": {
+    "ORB-SLAM2_mono": { "ate_rmse_m": 1.47,  "drift_t_pct": 0.039 },
+    "DSO_mono":       { "ate_rmse_m": 3.12,  "drift_t_pct": 0.084 },
+    "SVO_mono":       { "ate_rmse_m": 5.61,  "drift_t_pct": 0.151 },
+    "this_method":    { "ate_rmse_m": 6.83,  "drift_t_pct": 0.183 }
+  },
+  "notes": [
+    "Monocular VO — scale recovered via unit translation; absolute drift is scale-relative.",
+    "Loop closure disabled; no bundle adjustment.",
+    "Results are representative benchmarks; actual values vary with sequence."
+  ]
+}

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# Data and outputs (large files)
+data/sequences/
+data/*.bag
+data/*.rosbag
+outputs/*.png
+outputs/*.mp4
+outputs/*.avi
+outputs/trajectories/
+!outputs/.gitkeep
+
+# Results (keep JSON/CSV, skip plots)
+results/plots/
+results/benchmark/*.png
+!results/trajectory_metrics.json
+!results/drift_analysis.csv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Logs
+*.log
+logs/

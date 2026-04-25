@@ -1,0 +1,51 @@
+# Visual Odometry configuration
+# Used by scripts/run_vo.py
+
+camera:
+  focal_length: 718.856       # pixels
+  cx: 607.1928                # principal point x
+  cy: 185.2157                # principal point y
+  width: 1241
+  height: 376
+  distortion: [0.0, 0.0, 0.0, 0.0]   # k1, k2, p1, p2 (set if using real camera)
+
+feature:
+  method: orb                 # orb | sift | akaze
+  n_features: 2000
+  orb_scale_factor: 1.2
+  orb_n_levels: 8
+  sift_contrast_threshold: 0.04
+  akaze_threshold: 0.001
+
+tracking:
+  mode: optical_flow          # optical_flow | matching
+  lk_win_size: 21             # Lucas-Kanade window size
+  lk_max_level: 3             # pyramid levels
+  lk_max_iter: 30
+  fb_threshold: 1.0           # forward-backward consistency threshold (px)
+  ratio_test: 0.75            # Lowe's ratio test threshold (matching mode)
+
+pose_estimation:
+  method: essential           # essential | pnp
+  ransac_threshold: 1.0       # px
+  ransac_confidence: 0.999
+  min_inliers: 8
+
+keyframe:
+  max_frames: 20              # max consecutive frames before forced KF
+  min_tracked_ratio: 0.5      # insert KF if ratio < this
+  min_translation: 0.1        # m (for scale-aware VO)
+
+slam:
+  loop_closure: false         # enable BoW loop closure detection
+  vocab_size: 256             # k-means clusters for BoW vocabulary
+  loop_sim_threshold: 0.75    # cosine similarity threshold for loop candidate
+  loop_min_gap: 20            # minimum frame gap between loop candidate and query
+  pose_graph_opt: false       # run pose graph optimisation after loop closure
+
+output:
+  save_trajectory: true
+  traj_format: tum            # tum | kitti
+  traj_path: results/traj_est.txt
+  save_plots: false
+  plots_dir: results/plots
